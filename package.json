@@ -1,0 +1,22 @@
+{
+  "name": "driftwatch",
+  "version": "0.1.0",
+  "description": "Watch a folder and stream its changes to CLI and browser clients over Server-Sent Events. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "driftwatch": "src/bin.ts"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "start": "node src/bin.ts serve ."
+  },
+  "files": [
+    "src",
+    "web",
+    "README.md",
+    "LICENSE"
+  ]
+}

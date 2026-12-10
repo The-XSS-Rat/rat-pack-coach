@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>driftwatch</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1 id="root-name">driftwatch</h1>
+      <span id="status" class="status status-connecting" role="status" aria-live="polite">Connecting</span>
+    </div>
+    <dl class="counts" aria-label="Changes since page load">
+      <div class="count count-created"><dt>Created</dt><dd id="count-created">0</dd></div>
+      <div class="count count-modified"><dt>Modified</dt><dd id="count-modified">0</dd></div>
+      <div class="count count-deleted"><dt>Deleted</dt><dd id="count-deleted">0</dd></div>
+    </dl>
+  </header>
+
+  <div class="toolbar">
+    <label class="filter">
+      <span>Filter</span>
+      <input id="filter" type="text" placeholder="e.g. src/**/*.ts" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="buttons">
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="clear">Clear feed</button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="feed-heading">
+      <div class="panel-head">
+        <h2 id="feed-heading">Live feed</h2>
+      </div>
+      <p id="feed-empty" class="empty">Waiting for changes.</p>
+      <ul id="feed" class="feed" aria-labelledby="feed-heading"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="files-heading">
+      <div class="panel-head">
+        <h2 id="files-heading">Files</h2>
+        <p class="totals"><span id="file-count">0 files</span> &middot; <span id="file-bytes">0 B</span></p>
+      </div>
+      <p id="files-empty" class="empty" hidden></p>
+      <ul id="files" class="files" aria-labelledby="files-heading"></ul>
+    </section>
+  </main>
+</body>
+</html>
